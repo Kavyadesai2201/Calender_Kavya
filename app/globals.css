@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: var(--font-sans), sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    @apply transition-colors duration-500;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif), serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* Light mode: soft lavender-to-sky gradient background */
+  body:not(.dark) {
+    background: linear-gradient(135deg, #e0e7ff 0%, #f0f9ff 50%, #fdf4ff 100%);
+    min-height: 100vh;
+  }
+
+  /* Dark mode: deep space gradient background */
+  body.dark,
+  html.dark body {
+    background: linear-gradient(135deg, #0a0a1e 0%, #0d1b2a 50%, #1a0a2e 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .font-script {
+    font-family: var(--font-script), serif;
+    font-style: italic;
+  }
+
+  .font-serif {
+    font-family: var(--font-serif), serif;
+  }
+
+  .font-sans {
+    font-family: var(--font-sans), sans-serif;
+  }
+
+  .label-uppercase {
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  .calendar-cell {
+    @apply aspect-square rounded-lg font-semibold text-sm relative overflow-hidden transition-all duration-300 min-h-[40px];
+  }
+
+  .note-item {
+    @apply p-4 rounded-lg border-l-4 transition-all;
+  }
+  
+  /* Glassmorphic card utility */
+  .glass-card {
+    @apply backdrop-blur-xl bg-white/55 border border-white/70;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    @apply rounded-2xl;
+  }
+  
+  .glass-card-dark {
+    @apply backdrop-blur-xl bg-[rgba(10,10,30,0.55)] border border-white/12;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    @apply rounded-2xl;
+  }
+  
+  /* Ripple effect on calendar cells */
+  .calendar-cell::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(124, 58, 237, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease-out, height 0.6s ease-out, opacity 0.6s ease-out;
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  .calendar-cell:hover::after {
+    width: 200%;
+    height: 200%;
+    opacity: 0;
+  }
+}
+
+/* Custom glassmorphic scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    135deg,
+    rgba(124, 58, 237, 0.5),
+    rgba(59, 130, 246, 0.5)
+  );
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(124, 58, 237, 0.8),
+    rgba(59, 130, 246, 0.8)
+  );
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 58, 237, 0.5) rgba(255, 255, 255, 0.05);
+}
+
+/* Glow effect for interactive elements */
+.glow-on-hover {
+  transition: all 0.3s ease;
+}
+
+.glow-on-hover:hover {
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.5),
+              0 0 40px rgba(59, 130, 246, 0.3);
+}
+
+/* Grid pattern background */
+.grid-pattern {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Typewriter cursor effect */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.typewriter-cursor {
+  animation: blink 1s infinite;
+}
+
+/* Holographic shimmer effect */
+.holographic {
+  background: linear-gradient(
+    45deg,
+    rgba(124, 58, 237, 0.2),
+    rgba(59, 130, 246, 0.2),
+    rgba(20, 184, 166, 0.2),
+    rgba(124, 58, 237, 0.2)
+  );
+  background-size: 400% 400%;
+  animation: shimmer 3s ease infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Celebration pulse animation */
+@keyframes celebration-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 0 15px rgba(124, 58, 237, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(124, 58, 237, 0);
+  }
+}
+
+.celebration-pulse {
+  animation: celebration-pulse 1200ms ease-out;
+}
